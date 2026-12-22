@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wörter-Werkstatt</title>
-<meta name="claude:search" content="Rechtschreib-Abenteuer für Kinder mit Landkarte und sechs Lernspielen: Groß- und Kleinschreibung mit Ballons, Sätze verzaubern, Silben über den Fluss springen, fehlende Buchstaben angeln, Wörter als Rakete schreiben, Wortfamilien pflücken. Eine Tagesreise bringt täglich ein neues Rechtschreibthema, nach fünf Tagen gibt es eine Medaille. Ein Fuchs begleitet das Kind. Eltern tragen eigene Lernwörter ein. Buntes Bilderbuch-Design.">
+<meta name="claude:search" content="Rechtschreib-Abenteuer für Kinder mit Landkarte und acht Lernspielen: Kommas setzen, das oder dass, Groß- und Kleinschreibung mit Ballons, Sätze verzaubern, Silben über den Fluss springen, fehlende Buchstaben angeln, Wörter als Rakete schreiben, Wortfamilien pflücken. Eine Tagesreise bringt täglich ein neues Rechtschreibthema, nach fünf Tagen gibt es eine Medaille. Ein Fuchs begleitet das Kind. Eltern tragen eigene Lernwörter ein. Buntes Bilderbuch-Design.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Wörter"><meta name="theme-color" content="#1c2550"><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -37,9 +37,9 @@ section>*:not(.bg){position:relative;z-index:1}
 .say{background:#fff;border-radius:22px;padding:12px 18px;position:relative;font-size:18px}
 .say:before{content:"";position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:#fff;border-left:0}
 #path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0}
-#stops{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px;max-width:1000px;width:100%;margin:22px auto 0}
+#stops{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px;max-width:1000px;width:100%;margin:22px auto 0}
 .stop{position:relative;z-index:1;display:grid;justify-items:center;gap:4px;border-radius:26px;padding:12px 8px 14px;line-height:1.2;background:#fff}
-.stop:nth-child(3n+2){transform:translateY(22px)}
+.stop:nth-child(2n){transform:translateY(20px)}
 .stop svg.ic{width:clamp(64px,11vw,96px);height:clamp(64px,11vw,96px)}
 .stop b{font-size:19px}.stop small{font:15px Andika,sans-serif;color:var(--soft)}
 .st3{display:flex;gap:2px}.st3 svg{width:22px}
@@ -104,6 +104,10 @@ section>*:not(.bg){position:relative;z-index:1}
 #typed{font:700 34px Andika,sans-serif;text-align:center;width:100%;max-width:520px;padding:10px;border-radius:18px;border:4px solid #aebaf5;color:var(--ink);background:#fff}
 .magic{font:700 clamp(21px,4.6vw,30px) Andika,sans-serif;background:#fff;padding:6px 14px}
 .magic.up{background:var(--sun)}.magic.bad{outline:4px dashed var(--pink);outline-offset:3px}
+.wag{font:700 clamp(20px,4.4vw,28px) Andika,sans-serif;background:#fff;padding:6px 12px 12px;border-radius:12px;min-height:54px;box-shadow:inset 0 -7px 0 #cdd5f3}
+.wag b{color:var(--pink);font-size:1.5em;line-height:.6}.wag.up{background:var(--sun);box-shadow:inset 0 -7px 0 #e59b00}.wag.bad{outline:4px dashed var(--pink);outline-offset:2px}
+#game .play:has(.wag){gap:9px}.loco{flex:0 0 100%;transition:transform 2.2s ease-in}.loco svg{width:min(190px,42vw);display:block;margin:auto}
+.sign{background:none;box-shadow:none;padding:0;width:min(43vw,250px)}.sign svg{display:block;width:100%}.sign.hit{transform:scale(1.12);transition:transform .4s}
 .apple{background:none;box-shadow:none;padding:0;width:min(27.5vw,158px);position:relative}
 .apple span{position:absolute;inset:32% 0 auto;text-align:center;font:700 clamp(13px,3.1vw,18px)/1.15 Andika,sans-serif;color:#fff;overflow-wrap:anywhere;padding:0 3px}
 .apple.got{visibility:hidden}
@@ -159,7 +163,7 @@ textarea{max-width:none;min-height:180px}
 <section id="par" class="hid"><div class="panel">
 <h2>Für Eltern</h2>
 <label for="kid">Name des Kindes</label><input class="t" id="kid" autocomplete="off">
-<label for="lvl">Schwierigkeit</label><select id="lvl"><option value="1">Leicht (etwa 1. und 2. Klasse)</option><option value="2">Mittel (etwa 2. und 3. Klasse)</option><option value="3">Schwer (etwa 3. und 4. Klasse)</option></select>
+<label for="lvl">Schwierigkeit</label><select id="lvl"><option value="1">Leicht (etwa 1. und 2. Klasse)</option><option value="2">Mittel (etwa 2. und 3. Klasse)</option><option value="3">Schwer (etwa 3. und 4. Klasse)</option><option value="4">Profi (etwa 5. Klasse)</option></select>
 <label for="mode">Raketenstart</label><select id="mode"><option value="tiles">Wort aus Kärtchen legen</option><option value="type">Wort selbst tippen</option></select>
 <label for="len">Länge der Tagesreise</label><select id="len"><option value="2">Kurz: 2 Stationen</option><option value="3">Normal: 3 Stationen, etwa 10 Minuten</option><option value="4">Lang: 4 Stationen</option></select>
 <label for="gift">Belohnung für eine Medaille</label><input class="t" id="gift" autocomplete="off" placeholder="z. B. ein Eis">
@@ -315,7 +319,70 @@ Ap-fel-baum|der|2|Unter dem Apfelbaum steht eine Bank.
 Spiel-platz|der|2|Auf dem Spielplatz ist viel los.
 Son-nen-blu-me|die|3|Neben dem Zaun wächst eine Sonnenblume.
 Ta-schen-lam-pe|die|3|Mit der Taschenlampe leuchte ich in die Höhle.
-Re-gen-schirm|der|3|Bei Sturm nützt der Regenschirm wenig.`.split('\n').map(l=>{const[r,a,n,s]=l.split('|');return{raw:r,w:r.replace(/-/g,''),t:a==='V'||a==='A'?a:isUp(r)?'N':'X',a:a.length===3?a:'',l:+n,s}});
+Re-gen-schirm|der|3|Bei Sturm nützt der Regenschirm wenig.
+In-te-res-se|das|4|Mit großem Interesse lauschte die Klasse dem Vortrag.
+Rhyth-mus|der|4|Die Trommel gibt den Rhythmus vor.
+The-a-ter|das|4|Am Freitag besuchen wir ein Theater.
+Ka-ta-stro-phe|die|4|Das Hochwasser war eine Katastrophe.
+Al-pha-bet|das|4|Ordne die Namen nach dem Alphabet.
+Stro-phe|die|4|Wir lernen die zweite Strophe auswendig.
+Bi-blio-thek|die|4|In der Bibliothek darf man nur flüstern.
+The-ma|das|4|Das nächste Thema ist das Mittelalter.
+Ther-mo-me-ter|das|4|Das Thermometer zeigt zwei Grad unter null.
+sym-pa-thisch|A|4|Die neue Trainerin wirkt sympathisch.
+In-for-ma-ti-on|die|4|Diese Information steht im Lexikon.
+Re-ak-ti-on|die|4|Seine Reaktion kam völlig unerwartet.
+Ex-pe-di-ti-on|die|4|Die Expedition führt durch die Wüste.
+Kon-zen-tra-ti-on|die|4|Beim Schach braucht man viel Konzentration.
+Por-ti-on|die|4|Ich bestelle eine kleine Portion.
+Sta-ti-on|die|4|An der nächsten Station steigen wir aus.
+Dis-kus-si-on|die|4|Nach der Diskussion stimmten alle ab.
+Sys-tem|das|4|Unser System zum Sortieren ist einfach.
+Py-ra-mi-de|die|4|Im Inneren der Pyramide war es dunkel.
+Gym-nas-tik|die|4|Zur Gymnastik nimmt sie eine Matte mit.
+ty-pisch|A|4|Das Wetter ist typisch für April.
+Ex-pe-ri-ment|das|4|Das Experiment ist beim ersten Versuch gelungen.
+Ver-ant-wor-tung|die|4|Für ein Haustier trägt man Verantwortung.
+Ent-täu-schung|die|4|Nach der Niederlage war die Enttäuschung groß.
+Ent-schei-dung|die|4|Diese Entscheidung fällt mir schwer.
+Be-geis-te-rung|die|4|Vor Begeisterung sprang das Publikum auf.
+Er-geb-nis|das|4|Das Ergebnis steht morgen fest.
+Ver-ständ-nis|das|4|Danke für dein Verständnis.
+Auf-merk-sam-keit|die|4|Der Zauberer lenkt die Aufmerksamkeit auf seinen Hut.
+Ge-schwin-dig-keit|die|4|Der Falke stürzt mit hoher Geschwindigkeit herab.
+Vo-raus-set-zung|die|4|Übung ist die Voraussetzung für Erfolg.
+Kai-ser|der|4|Der Kaiser wohnte in einem Schloss.
+Hai|der|4|Im Aquarium schwimmt ein Hai.
+Mais|der|4|Auf dem Feld wächst Mais.
+Fuchs|der|4|Nachts schleicht ein Fuchs ums Haus.
+wach-sen|V|4|Die Fichten wachsen langsam.
+Ei-dech-se|die|4|Auf dem Stein sonnt sich eine Eidechse.
+wech-seln|V|4|Vor dem Turnen wechseln wir die Schuhe.
+I-dee|die|4|Das ist eine geniale Idee.
+Al-lee|die|4|Die Allee führt zum Schloss.
+Meer|das|4|Das Meer glitzert in der Sonne.
+ent-de-cken|V|4|Vielleicht entdecken wir eine Höhle.
+ent-schei-den|V|4|Die Schüler entscheiden selbst.
+be-ob-ach-ten|V|4|Mit dem Fernglas beobachten wir die Sterne.
+ver-schwin-den|V|4|Bei Nebel verschwinden die Gipfel.
+ü-ber-que-ren|V|4|An der Ampel überqueren wir die Straße.
+er-schre-cken|V|4|Plötzlich erschrecken die Pferde.
+ver-tei-di-gen|V|4|Die Ritter verteidigen ihre Burg.
+fo-to-gra-fie-ren|V|4|Im Museum darf man nicht fotografieren.
+kor-ri-gie-ren|V|4|Zum Schluss korrigieren wir unsere Texte.
+pro-bie-ren|V|4|Heute probieren wir ein neues Rezept.
+ziem-lich|X|4|Der Weg war ziemlich steil.
+wahr-schein-lich|X|4|Morgen regnet es wahrscheinlich.
+näm-lich|X|4|Ich komme später, ich habe nämlich Training.
+schließ-lich|X|4|Nach zwei Stunden fanden wir schließlich den Ausgang.
+viel-leicht|X|4|Das klappt vielleicht noch.
+au-ßer-ge-wöhn-lich|A|4|Dieser Fund ist außergewöhnlich.
+in-te-res-sant|A|4|Der Film war interessant.
+kom-pli-ziert|A|4|Die Anleitung ist kompliziert.
+selbst-stän-dig|A|4|Mein Bruder kocht schon selbstständig.
+vor-sich-tig|A|4|Der Kletterer steigt vorsichtig ab.
+un-ge-dul-dig|A|4|Die Fans warten ungeduldig.
+ehr-lich|A|4|Sei bitte ehrlich.`.split('\n').map(l=>{const[r,a,n,s]=l.split('|');return{raw:r,w:r.replace(/-/g,''),t:a==='V'||a==='A'?a:isUp(r)?'N':'X',a:a.length===3?a:'',l:+n,s}});
 const byW=new Map(POOL.map(x=>[x.w,x]));
 const Z=`1||Der Hund bellt und die Katze läuft weg.
 1||Am Abend liest Papa eine Geschichte vor.
@@ -381,7 +448,50 @@ const Z=`1||Der Hund bellt und die Katze läuft weg.
 3|n|Das Lachen der Kinder war so laut, dass die Katze davonlief.
 3|n|Im Dunkeln leuchten die Augen der Eule, die auf dem Ast sitzt.
 3|n|Beim Klettern braucht man Mut, weil die Wand sehr hoch ist.
-3|n|Oma hat mir zum Geburtstag etwas Schönes gestrickt.`.split('\n').map((l,id)=>{const[l1,k,s]=l.split('|');return{id,l:+l1,k,s}});
+3|n|Oma hat mir zum Geburtstag etwas Schönes gestrickt.
+4|k|Da der letzte Zug bereits abgefahren war, mussten die Wanderer in einer Hütte übernachten, die zum Glück noch offen war.
+4|k|Sobald die Glocke läutet, stürmen alle auf den Hof, obwohl es stark regnet.
+4|k|Die Forscherin vermutete, dass sich unter dem Eis ein See verbarg, den noch niemand gesehen hatte.
+4|k|Falls du morgen keine Zeit hast, können wir das Treffen auf Samstag verschieben.
+4|k|Nachdem wir den Gipfel erreicht hatten, genossen wir die Aussicht, bis dunkle Wolken aufzogen.
+4|k|Je länger das Gewitter dauerte, desto unruhiger wurden die Pferde im Stall.
+4|k|Er behauptete, dass er den Dieb gesehen habe, konnte ihn aber nicht beschreiben.
+4|k|Ohne ein Wort zu sagen, packte Leonie ihre Tasche und verließ den Raum.
+4|k|Wir beeilten uns, um den Beginn der Vorstellung nicht zu verpassen.
+4|k|Obwohl die Mannschaft zur Pause zurücklag, gab sie nicht auf, sondern kämpfte bis zum Schluss.
+4|r|Der Kapitän, dessen Schiff im Sturm beschädigt wurde, erreichte den Hafen erst am nächsten Abend.
+4|r|Die Kinder, denen wir auf der Reise begegneten, sprachen eine Sprache, die wir nicht verstanden.
+4|r|Das Schloss, in dem früher ein Kaiser wohnte, ist heute ein Museum.
+4|r|Meine Cousine, mit der ich oft telefoniere, zieht nächstes Jahr nach Graz.
+4|r|Das Rezept, nach dem Oma ihre Knödel kocht, stammt von ihrer Urgroßmutter.
+4|u|Zu unserer Enttäuschung fiel die Vorstellung aus, weil die Sängerin eine Erkältung hatte.
+4|u|Die Entscheidung fiel ihr schwer, da beide Möglichkeiten eine Menge Vorteile hatten.
+4|u|Seine Ehrlichkeit beeindruckte die Klasse mehr als jede Entschuldigung.
+4|u|Durch die Beobachtung der Sterne fanden Seeleute die Richtung, wenn kein Land in Sicht war.
+4|u|Für dieses Experiment braucht man Genauigkeit, Geduld und eine große Schüssel.
+4|s|„Falls ihr euch verlauft“, erklärte die Lehrerin, „wartet ihr am Brunnen auf mich.“
+4|s|„Das Finale beginnt um acht“, sagte Papa, „also esst bitte schnell auf!“
+4|s|„Ich habe den Schlüssel gefunden!“, rief Ben und rannte zur Tür.
+4|s|Die Ärztin beruhigte ihn: „Nach einer Woche Ruhe ist dein Knie wieder gesund.“
+4|s|Der Trainer mahnte: „Wer zu spät kommt, sitzt am Samstag auf der Bank.“
+4|n|Beim Lesen vergisst Clara alles Unwichtige, das um sie herum geschieht.
+4|n|Das Betreten der Baustelle ist verboten, weil dort Gefährliches herumliegt.
+4|n|Im Großen und Ganzen war der Ausflug gelungen, nur das Wetter ließ uns im Stich.
+4|n|Durch ständiges Üben wurde sein Spiel so gut, dass alle staunten.
+4|n|Wir wünschen dir alles Gute und hoffen auf ein baldiges Wiedersehen.
+4|n|Das Schönste an den Ferien war das nächtliche Baden im See.
+4|t|Heute Morgen war der Teich gefroren, aber gegen Mittag taute das Eis.
+4|t|Gestern Abend sahen wir einen Film, der bis in die Nacht dauerte.
+4|t|Morgens trinkt Opa Tee, abends liest er am Kamin die Zeitung.
+4|t|Am Dienstagabend proben wir, denn am Mittwoch ist der Auftritt.
+4|t|Morgen Nachmittag treffen wir uns am Bahnhof, obwohl Lukas mittags noch Training hat.`.split('\n').map((l,id)=>{const[l1,k,s]=l.split('|');return{id,l:+l1,k,s}});
+/* Zwillinge: Satz mit _ | richtig | falsch | Thema | Erklärung */
+const TW=(()=>{const D='Kannst du dieses, jenes oder welches einsetzen? Dann das. Sonst dass.',S='Von sein kommt: ihr seid. Mit Zeit zu tun hat: seit.',W='wieder heißt noch einmal, wider heißt gegen oder zurück.',M='man meint irgendjemand, ein Mann ist ein Erwachsener.',I='isst kommt von essen, ist kommt von sein.',H='wahr heißt nicht gelogen, war kommt von sein.',A='Eine Stadt hat Häuser, statt heißt anstelle von.',V='viel ist das Gegenteil von wenig, fiel kommt von fallen.',N='Mit der Miene schaust du, die Mine steckt im Stift.',T='Buch und Blatt haben eine Seite, eine Gitarre hat eine Saite.',E='end kommt von Ende, ent ist eine Vorsilbe wie in entdecken.',F='denn heißt weil, den ist ein Begleiter.',L='Eine Lehre macht, wer einen Beruf lernt. Leere kommt von leer.',G='Ein Lied singt man, das Lid gehört zum Auge.',O='Das Meer ist aus Wasser, mehr ist das Gegenteil von weniger.';
+return[['Ich weiß, _ du recht hast.','dass','das',D],['Das Buch, _ ich lese, ist spannend.','das','dass',D],['Er hofft, _ der Zug pünktlich kommt.','dass','das',D],['Es ist ein Spiel, _ alle mögen.','das','dass',D],['Ich glaube, _ Fahrrad gehört Nina.','das','dass',D],['_ du gekommen bist, freut mich.','Dass','Das',D],['Es war so kalt, _ der See zufror.','dass','das',D],['Das Pferd, _ dort grast, heißt Luna.','das','dass',D],['Weißt du, _ Wale Säugetiere sind?','dass','das',D],['Ist _ dein Ernst?','das','dass',D],['Pass auf, _ du nicht ausrutschst!','dass','das',D],['Das Haus, _ an der Ecke steht, ist leer.','das','dass',D],['Ich finde es schade, _ du schon gehst.','dass','das',D],['Mir gefällt _ blaue Kleid.','das','dass',D],
+['_ ihr schon fertig?','Seid','Seit',S],['Wir wohnen _ drei Jahren hier.','seit','seid',S],['Ihr _ heute aber leise.','seid','seit',S],['_ gestern regnet es.','Seit','Seid',S],['Kommst du morgen _?','wieder','wider',W],['Er musste _ Willen lachen.','wider','wieder',W],['Das Echo hallt im Tal _.','wider','wieder',W],['Im Winter zieht _ sich warm an.','man','Mann',M],['Der _ mit dem Hut winkt.','Mann','man',M],['Er _ gerade ein Brot.','isst','ist',I],['Das Brot _ ganz frisch.','ist','isst',I],['Diese Geschichte ist wirklich _.','wahr','war',H],['Gestern _ ich krank.','war','wahr',H],['Wien ist eine große _.','Stadt','Statt',A],['_ Saft trinke ich Wasser.','Statt','Stadt',A],['Das Glas _ vom Tisch.','fiel','viel',V],['Sie hat _ Geduld.','viel','fiel',V],['Er verzog keine _.','Miene','Mine',N],['Die _ im Bleistift ist abgebrochen.','Mine','Miene',N],['Lies bitte auf _ zehn weiter.','Seite','Saite',T],['Eine _ der Geige ist gerissen.','Saite','Seite',T],['Wir haben eine Höhle _deckt.','ent','end',E],['Das ist die _gültige Fassung.','end','ent',E],['Ich kann mich nicht _scheiden.','ent','end',E],['Beeil dich, _ der Bus fährt gleich!','denn','den',F],['Siehst du _ Mond?','den','denn',F],['Mara macht eine _ als Tischlerin.','Lehre','Leere',L],['Er starrte ins _.','Leere','Lehre',L],['Wir singen ein _.','Lied','Lid',G],['Mein linkes _ zuckt.','Lid','Lied',G],['Im Sommer fahren wir ans _.','Meer','Mehr',O],['Ich möchte _ Soße.','mehr','Meer',O]].map(([s,a,b,h],id)=>({id,s,a,b,h,k:h===D?'dass':'zwil'}))})();
+/* Knifflige Ballonsätze: Satz, Zielwort, Art, Erklärung */
+const BQ=[['Beim Laufen bekomme ich Seitenstechen.','Laufen','n','Nach beim wird das Verb zum Nomen.'],['Wir laufen um die Wette.','laufen','n','Hier ist es ein normales Verb: Was tun wir?'],['Ich wünsche dir alles Gute!','Gute','n','Nach alles, etwas und nichts wird das Adjektiv zum Nomen.'],['Das war ein guter Plan.','guter','n','guter gehört zum Nomen Plan.'],['Gibt es etwas Neues?','Neues','n','Nach alles, etwas und nichts wird das Adjektiv zum Nomen.'],['Das neue Rad glänzt.','neue','n','neue gehört zum Nomen Rad.'],['Das Schreien der Möwen weckte uns.','Schreien','n','Mit das davor wird das Verb zum Nomen.'],['Die Möwen schreien laut.','schreien','n','Hier ist es ein normales Verb: Was tun die Möwen?'],['Vor dem Essen gibt es nichts Süßes.','Süßes','n','Nach alles, etwas und nichts wird das Adjektiv zum Nomen.'],['Am liebsten esse ich Nudeln.','liebsten','n','Wörter wie am liebsten oder am schnellsten schreibt man klein.'],['Sie lief am schnellsten.','schnellsten','n','Man fragt: Wie lief sie? Am schnellsten schreibt man klein.'],['Der Schnellste bekommt den Pokal.','Schnellste','n','Mit der davor und ohne Nomen danach wird es selbst zum Nomen.'],
+['Heute Abend gibt es Pizza.','Abend','t','Nach heute, gestern und morgen schreibt man die Tageszeit groß.'],['Wir duschen immer abends.','abends','t','Tageszeiten mit s am Ende schreibt man klein.'],['Bist du morgen Nachmittag zu Hause?','Nachmittag','t','Nach heute, gestern und morgen schreibt man die Tageszeit groß.'],['Wir sehen uns morgen in der Schule.','morgen','t','morgen heißt hier am nächsten Tag und wird klein geschrieben.'],['Unser Training ist immer montags.','montags','t','Wochentage mit s am Ende schreibt man klein.'],['Am Montag beginnt die Projektwoche.','Montag','t','Es passt ein Begleiter: der Montag.'],['Gestern Morgen lag überall Schnee.','Morgen','t','Nach heute, gestern und morgen schreibt man die Tageszeit groß.'],['Die Bäckerei hat morgens schon offen.','morgens','t','Tageszeiten mit s am Ende schreibt man klein.'],['In der Nacht heulte der Wind.','Nacht','t','Es passt ein Begleiter: die Nacht.'],['Eulen jagen nachts.','nachts','t','Tageszeiten mit s am Ende schreibt man klein.']].map(([s,w,k,h])=>({s,w,k,h}));
 /* Tagesthemen: t Titel, r Regel, e Beispiele, w Wortfilter, k Lücken, z Satzart, g Stationen */
 const lw=x=>x.w.toLowerCase();
 const TH=[
@@ -390,9 +500,9 @@ const TH=[
  {id:'komma',t:'Nach dem Komma klein weiter',r:'Ein Komma ist kein Punkt. Danach geht der Satz weiter, also schreibst du klein. Nur Nomen und Namen bleiben groß.',e:['Ich lache, *w*eil du lachst.','Wenn es regnet, *b*leiben wir hier.'],z:'k',g:['zauber','ballon','angeln','familie','rakete']},
  {id:'ck',t:'Kurz und zackig: ck',r:'Ist der Selbstlaut davor kurz, schreibst du ck. Ein doppeltes k gibt es fast nie.',e:['der Zu*ck*er','die Ja*ck*e','ba*ck*en'],w:x=>/ck/.test(lw(x)),k:['ck'],g:['angeln','rakete','fluss','zauber','ballon']},
  {id:'verb',t:'Verben schreibt man klein',r:'Verben sagen, was man tut. Probier es aus: ich lache, du lachst. Klappt das, schreibst du klein.',e:['wir *l*achen','wir *s*pielen','wir *t*räumen'],w:x=>x.t==='V',g:['ballon','rakete','zauber','fluss','familie']},
- {id:'dop',t:'Doppelt nach kurzem Laut',r:'Klingt der Selbstlaut kurz, folgt oft ein doppelter Mitlaut. Vergleiche: der Ofen und offen.',e:['die So*nn*e','der Lö*ff*el','schwi*mm*en'],w:x=>/ff|ll|mm|nn|pp|tt/.test(lw(x)),k:['dop'],g:['angeln','fluss','rakete','zauber','ballon']},
+ {id:'dop',t:'Doppelt nach kurzem Laut',r:'Klingt der Selbstlaut kurz, folgt oft ein doppelter Mitlaut. Vergleiche: der Ofen und offen.',e:['die So*nn*e','der Lö*ff*el','schwi*mm*en'],w:x=>gaps(x).some(g=>g.k==='dop'),k:['dop'],g:['angeln','fluss','rakete','zauber','ballon']},
  {id:'fam',t:'Wörter haben Familien',r:'Verwandte Wörter haben denselben Wortstamm. Kannst du einen schreiben, kannst du alle schreiben.',e:['*fahr*en','das *Fahr*rad','die Ab*fahr*t'],g:['familie','angeln','zauber','rakete','ballon']},
- {id:'ss',t:'ss oder ß?',r:'Nach einem kurzen Selbstlaut steht ss. Nach einem langen Selbstlaut und nach ei, au, eu, ie steht ß.',e:['das Wa*ss*er','die Stra*ß*e','hei*ß*'],w:x=>/ss|ß/.test(lw(x)),k:['ss','ß'],g:['angeln','rakete','fluss','zauber','ballon']},
+ {id:'ss',t:'ss oder ß?',r:'Nach einem kurzen Selbstlaut steht ss. Nach einem langen Selbstlaut und nach ei, au, eu, ie steht ß.',e:['das Wa*ss*er','die Stra*ß*e','hei*ß*'],w:x=>gaps(x).some(g=>g.sk==='ss'),k:['ss','ß'],g:['angeln','rakete','fluss','zauber','ballon']},
  {id:'rel',t:'Sätze im Satz',r:'Manchmal steckt ein kleiner Satz mitten im großen. Er steht zwischen zwei Kommas und beginnt klein.',e:['Der Hund, *d*er dort sitzt, bellt.','Das Buch, *d*as hier liegt, ist neu.'],z:'r',g:['zauber','familie','ballon','angeln','fluss']},
  {id:'tz',t:'Blitzschnell: tz',r:'Nach einem kurzen Selbstlaut schreibst du tz. Ein doppeltes z gibt es fast nur in Pizza und anderen fremden Wörtern.',e:['die Ka*tz*e','der Bli*tz*','si*tz*en'],w:x=>/tz/.test(lw(x)),k:['tz'],g:['angeln','rakete','fluss','zauber','familie']},
  {id:'ae',t:'Von a zu ä, von au zu äu',r:'Such ein verwandtes Wort. Kommt darin a oder au vor, schreibst du ä oder äu.',e:['Baum, B*äu*me','Apfel, *Ä*pfel','Traum, tr*äu*men'],w:x=>gaps(x).some(g=>g.k==='ä'||g.k==='äu'),k:['ä','äu'],g:['angeln','familie','rakete','fluss','zauber']},
@@ -403,14 +513,22 @@ const TH=[
  {id:'adj',t:'Wie ist etwas?',r:'Adjektive sagen, wie etwas ist. Du schreibst sie klein. Viele enden mit ig oder lich.',e:['*m*utig','*s*chnell','*g*lücklich'],w:x=>x.t==='A',g:['ballon','rakete','zauber','familie','fluss']},
  {id:'v',t:'Vogel-V',r:'Bei manchen Wörtern hörst du f, schreibst aber v. Die Vorsilben ver und vor schreibst du immer mit v.',e:['der *V*ogel','*v*ier','*v*ergessen'],w:x=>/^v/.test(lw(x)),k:['v'],g:['angeln','rakete','fluss','zauber','ballon']},
  {id:'zus',t:'Aus zwei mach eins',r:'Aus zwei Wörtern kann ein neues Nomen werden. Du schreibst es zusammen und nur vorne groß.',e:['Hand + Schuh = *H*andschuh','Schnee + Mann = *S*chneemann'],w:x=>/^(Fahrrad|Geburtstag|Feuerwehr|Flugzeug|Schneemann|Haustür|Handschuh|Apfelbaum|Spielplatz|Sonnenblume|Taschenlampe|Regenschirm)$/.test(x.w),g:['fluss','rakete','zauber','familie','ballon']},
- {id:'versteckt',l:3,t:'Versteckte Nomen',r:'Auch ein Verb oder Adjektiv kann zum Nomen werden, zum Beispiel nach beim, zum, das und etwas. Dann schreibst du es groß.',e:['beim *S*chwimmen','das *L*achen','etwas *S*üßes'],z:'n',g:['zauber','ballon','rakete','familie','angeln']}
+ {id:'versteckt',l:3,t:'Versteckte Nomen',r:'Auch ein Verb oder Adjektiv kann zum Nomen werden, zum Beispiel nach beim, zum, das und etwas. Dann schreibst du es groß.',e:['beim *S*chwimmen','das *L*achen','etwas *S*üßes'],z:'n',q:'n',g:['zauber','ballon','bahn','rakete','weg']},
+ {id:'dass',l:4,t:'das oder dass?',r:'Setz dieses, jenes oder welches ein. Passt eines davon, schreibst du das. Passt keines, schreibst du dass.',e:['Das Buch, da*s* (welches) hier liegt.','Ich weiß, da*ss* du kommst.'],tw:'dass',z:'k',g:['weg','bahn','zauber','rakete','angeln']},
+ {id:'kset',l:4,t:'Wo kommt das Komma hin?',r:'Zwischen Hauptsatz und Nebensatz steht ein Komma. Wörter wie weil, dass, wenn, obwohl oder nachdem leiten Nebensätze ein. Dort steht das Verb am Ende.',e:['Ich bleibe hier*,* weil es regnet.','Wenn es regnet*,* bleibe ich hier.'],g:['bahn','weg','zauber','angeln','rakete']},
+ {id:'fremd',l:4,t:'Fremdwörter: ph, th und y',r:'Viele Fremdwörter kommen aus dem Griechischen. Dort schreibst du oft ph statt f, th statt t und y statt ü.',e:['die Stro*ph*e','das *Th*ema','die P*y*ramide'],w:x=>gaps(x).some(g=>g.sk==='fremd'&&g.k!=='tion'),k:['ph','th','y'],g:['angeln','rakete','fluss','bahn','weg']},
+ {id:'tion',l:4,t:'Nomen mit tion',r:'Du hörst zion, schreibst aber tion. Diese Wörter sind immer Nomen und haben den Begleiter die.',e:['die Sta*tion*','die Reak*tion*','die Informa*tion*'],w:x=>/tion$/.test(x.w),k:['tion'],g:['angeln','rakete','bahn','fluss','weg']},
+ {id:'zwil',l:4,t:'Klingt gleich, ist es aber nicht',r:'Manche Wörter klingen gleich, bedeuten aber etwas anderes. Überleg immer zuerst, was gemeint ist.',e:['Ihr sei*d* spät. Sei*t* gestern regnet es.','Das ist wa*h*r. Er war da.'],tw:'zwil',g:['weg','zauber','rakete','bahn','angeln']},
+ {id:'zeit',l:4,t:'Heute Abend oder abends?',r:'Nach heute, gestern und morgen schreibst du die Tageszeit groß. Mit einem s am Ende schreibst du sie klein.',e:['heute *A*bend','gestern *M*orgen','*a*bends','*m*ontags'],z:'t',q:'t',g:['ballon','zauber','weg','bahn','rakete']},
+ {id:'merk',l:4,t:'Merkwörter: chs, ai und ee',r:'Bei diesen Wörtern hilft keine Regel. Schau sie dir genau an und präg sie dir ein.',e:['der Fu*chs*','der K*ai*ser','die Id*ee*'],w:x=>gaps(x).some(g=>g.sk==='merk'),k:['chs','ai','ee'],g:['angeln','rakete','weg','bahn','fluss']}
 ];
-const themes=()=>TH.filter(t=>!t.l||t.l<=prog.lvl),theme=()=>TH.find(t=>t.id===prog.trip.t)||TH[0],route=()=>theme().g.slice(0,prog.len);
+const FIVE=['dass','kset','fremd','versteckt','ss','zwil','tion','rel','zeit','dop','merk','rede','ie','ung','h','kset','ck','ae','dass','v','tz','ende','fam','zwil'];
+const themes=()=>prog.lvl>3?FIVE.map(i=>TH.find(t=>t.id===i)):TH.filter(t=>!t.l||t.l<=prog.lvl),theme=()=>TH.find(t=>t.id===prog.trip.t)||TH[0],route=()=>theme().g.slice(0,prog.len);
 const today=()=>new Date().toLocaleDateString('sv'),dat=d=>d.split('-').reverse().map(Number).join('.');
 const starry=t=>esc(t).replace(/\*(.+?)\*/g,'<mark>$1</mark>');
 let foc=null;
 const FAM=[['fahr','fahren Fahrrad Fahrer Abfahrt','Farbe fangen Vater'],['spiel','spielen Spielzeug Spieler verspielt','Spiegel spitz Ziel'],['haus|häus','Haus Häuser Hausschuh Baumhaus','Maus heute aus'],['back|bäck','backen Bäcker Backofen gebacken','packen Bach Becken'],['schreib','schreiben Schreibtisch aufschreiben','schreien Scheibe scheinen'],['freund','Freund Freundin freundlich befreundet','fremd Freitag froh'],['koch','kochen Koch Kochlöffel gekocht','Woche Knochen Loch'],['schlaf|schläf','schlafen Schlafsack schläfrig verschlafen','schlau Schaf Schleife'],['zahl|zähl','Zahl zählen bezahlen erzählen','Zahn Zelt zahm'],['sonn','Sonne sonnig Sonnenbrille Sonntag','Sohn Sommer Tonne'],['lauf|läuf','laufen Läufer Laufrad weglaufen','Laub Haufen kaufen'],['glück','Glück glücklich Glückspilz','Stück Lücke Blick'],['baum|bäum','Baum Bäume Baumhaus Apfelbaum','Raum Traum bauen'],['wasser','Wasser Wasserfall wasserdicht','wissen Messer was']];
-const SK={gross:'Groß und klein',silben:'Silben',ie:'Langes i (ie)',ck:'ck und tz',ss:'ss und ß',dop:'Doppelte Mitlaute',h:'Stummes h',aeu:'ä, äu und eu',ende:'Wortende (d/t, g/k, b/p)',vf:'v und f',wort:'Ganze Wörter',fam:'Wortfamilien'};
+const SK={gross:'Groß und klein',silben:'Silben',ie:'Langes i (ie)',ck:'ck und tz',ss:'ss und ß',dop:'Doppelte Mitlaute',h:'Stummes h',aeu:'ä, äu und eu',ende:'Wortende (d/t, g/k, b/p)',vf:'v und f',wort:'Ganze Wörter',fam:'Wortfamilien',fremd:'Fremdwörter (ph, th, y, tion)',merk:'Merkwörter (chs, ai, ee)',komma:'Kommas setzen',laut:'das/dass, seid/seit und mehr'};
 
 /* ---------- Speicher ---------- */
 let prog={stars:0,w:{}},listText='',own=[],kid='',db=null,base='',ready=false;
@@ -420,7 +538,7 @@ async function flush(n){busy[n]=1;while(wait[n]){const d=wait[n];wait[n]=0;try{a
 function save(n,d){d=JSON.parse(JSON.stringify(d));loc(n,d);if(db){wait[n]=d;if(!busy[n])flush(n)}}
 const keep=()=>save('prog',prog);
 function setList(t){listText=t||'';own=listText.split('\n').map(l=>{const i=l.indexOf(';'),raw=(i<0?l:l.slice(0,i)).trim().replace(/\s+/g,' '),w=raw.replace(/-/g,''),p=byW.get(w);return w&&{raw:raw.includes('-')||!p?raw:p.raw,w,t:p?p.t:isUp(w)?'N':'X',a:p?p.a:'',l:0,s:(i<0?'':l.slice(i+1).trim())||(p?p.s:''),own:1}}).filter(Boolean)}
-function norm(){prog.stars=prog.stars||0;prog.w=prog.w||{};prog.sk=prog.sk||{};prog.best=prog.best||{};prog.got=prog.got||[];prog.wear=prog.wear||{};prog.lvl=prog.lvl||2;prog.mode=prog.mode||loc('mode')||'tiles';prog.own=prog.own||'mix';prog.len=prog.len||3;prog.tn=prog.tn||0;prog.stamps=prog.stamps||[];prog.med=prog.med||[];prog.log=prog.log||[];prog.seen=prog.seen||[];prog.gift=prog.gift||'';const d=today();if(!prog.trip||prog.trip.d!==d){const a=themes();prog.trip={d,t:a[prog.tn%a.length].id,s:0,sec:0,done:0}}}
+function norm(){if(prog.v!==5){prog.v=5;prog.lvl=4;prog.mode='type';prog.tn=0;if(prog.trip&&!prog.trip.done&&!prog.trip.s)prog.trip=null}prog.stars=prog.stars||0;prog.w=prog.w||{};prog.sk=prog.sk||{};prog.best=prog.best||{};prog.got=prog.got||[];prog.wear=prog.wear||{};prog.lvl=prog.lvl||2;prog.mode=prog.mode||loc('mode')||'tiles';prog.own=prog.own||'mix';prog.len=prog.len||3;prog.tn=prog.tn||0;prog.stamps=prog.stamps||[];prog.med=prog.med||[];prog.log=prog.log||[];prog.seen=prog.seen||[];prog.seenK=prog.seenK||[];prog.seenT=prog.seenT||[];prog.gift=prog.gift||'';const d=today();if(!prog.trip||prog.trip.d!==d){const a=themes();prog.trip={d,t:a[prog.tn%a.length].id,s:0,sec:0,done:0}}}
 function useList(d){if(!d)return;if(typeof d.name==='string')kid=d.name;setList(d.text)}
 async function boot(){
   useList(loc('list'));const lp=loc('prog');if(lp&&lp.w)prog=lp;norm();
@@ -467,7 +585,11 @@ const apple='<svg viewBox="0 0 120 110"><path d="M60 26q2-16 14-22" stroke="#6b4
 const rocket='<svg viewBox="0 0 100 180"><path d="M36 140q14 60 28 0z" fill="#ffc93c"/><path d="M22 100L4 140l24-6zM78 100l18 40-24-6z" fill="#c42b57"/><path d="M50 4q32 34 28 96l-8 40H30l-8-40Q18 38 50 4z" fill="#f4f6ff"/><path d="M50 4q32 34 28 96l-8 40H58Q74 60 50 4z" fill="#cdd5f3"/><path d="M50 4q16 16 23 40H27Q34 20 50 4z" fill="#e63e6d"/><circle cx="50" cy="74" r="14" fill="#59b7e8" stroke="#1c2550" stroke-width="4"/></svg>';
 const wand='<svg viewBox="0 0 100 100"><path d="M18 88L62 40" stroke="#5c2391" stroke-width="10" stroke-linecap="round"/><path d="M68 8l7 17 18 2-14 12 4 18-15-10-16 10 4-18-13-12 18-2z" fill="#ffc93c"/><path d="M20 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM82 68l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#e63e6d"/></svg>';
 const stonesI='<svg viewBox="0 0 100 100"><path d="M4 60q24-14 46 0t46 0v34H4z" fill="#59b7e8"/><g fill="#d9d3c7"><ellipse cx="22" cy="68" rx="16" ry="9"/><ellipse cx="54" cy="56" rx="16" ry="9"/><ellipse cx="80" cy="74" rx="14" ry="8"/></g><path d="M20 50q14-34 32-8" fill="none" stroke="#f07a2e" stroke-width="5" stroke-dasharray="7 7"/></svg>';
+const loco='<svg viewBox="0 0 230 130"><path d="M150 40h66v66H150z" fill="#c42b57"/><path d="M144 26h78v16h-78z" fill="#1c2550"/><path d="M164 50h38v26h-38z" fill="#bfe9fb"/><path d="M36 58h116v48H36z" fill="#e63e6d"/><path d="M36 58h116v14H36z" fill="#f2688f"/><path d="M52 26h24l-4 32H56z" fill="#1c2550"/><path d="M46 18h36v12H46z" fill="#3a4785"/><circle cx="118" cy="56" r="12" fill="#ffc93c"/><path d="M36 106L8 118h40z" fill="#3a4785"/><circle cx="34" cy="78" r="8" fill="#ffe9a8"/><path d="M30 100h190v10H30z" fill="#1c2550"/><g fill="#3a4785" stroke="#1c2550" stroke-width="5"><circle cx="64" cy="112" r="14"/><circle cx="106" cy="112" r="14"/><circle cx="184" cy="108" r="18"/></g></svg>';
+const sign=(t,i)=>`<svg viewBox="0 0 220 210"><path d="M102 60h16v150h-16z" fill="#8d5a33"/><path d="M110 60h8v150h-8z" fill="#6f4425"/><path d="${i?'M8 20h166l38 38-38 38H8z':'M212 20H46L8 58l38 38h166z'}" fill="${i?'#2457d6':'#e63e6d'}"/><path d="${i?'M8 86h176l-10 10H8z':'M212 86H36l10 10h166z'}" fill="#1c2550" opacity=".25"/>${t?`<text x="${i?96:124}" y="72" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="40" fill="#fff">${esc(t)}</text>`:''}</svg>`;
 const BG={
+ bahn:'<path fill="#ffd9a8" d="M0 0h1000v800H0z"/><circle cx="780" cy="190" r="90" fill="#ff9d6b"/><path d="M0 420l180-170 150 130 190-220 210 240 130-110 140 130v380H0z" fill="#d98a7a"/><path d="M0 540q300-90 560-20t440-30v310H0z" fill="#8a6fae"/><path d="M0 690q500-60 1000 0v110H0z" fill="#5f4b8b"/>',
+ weg:'<path fill="#a9e2ee" d="M0 0h1000v800H0z"/><circle cx="160" cy="120" r="56" fill="#ffd95e"/><path d="M0 360q220-120 480-20t520-60v520H0z" fill="#8ccf98"/><path d="M0 500q300-80 1000 0v300H0z" fill="#5fb072"/><path d="M430 800q30-170 60-210Q400 480 180 420l30-16q230 40 300 130 70-100 280-140l34 18Q600 480 530 590q50 60 70 210z" fill="#f0dcae"/>',
  ballon:'<path fill="#6cc7f0" d="M0 0h1000v800H0z"/><path fill="#a6def7" d="M0 420h1000v380H0z"/><g fill="#fff"><path d="M60 230q14-56 78-44 34-56 98-14 62-8 56 58zM660 330q12-48 66-38 30-48 84-12 54-6 48 50z" opacity=".9"/></g><path d="M0 700q250-90 500-20t500-30v150H0z" fill="#6fbf7b"/>',
  zauber:'<path fill="#2b1f63" d="M0 0h1000v800H0z"/><circle cx="820" cy="130" r="64" fill="#ffe9a8"/><circle cx="848" cy="112" r="56" fill="#2b1f63"/><g fill="#ffe9a8"><circle cx="120" cy="90" r="4"/><circle cx="300" cy="180" r="3"/><circle cx="480" cy="70" r="4"/><circle cx="640" cy="210" r="3"/><circle cx="200" cy="300" r="3"/><circle cx="920" cy="290" r="4"/></g><path d="M0 640L90 380l80 210 90-250 110 280 100-200 100 220 110-270 90 230 80-190 150 270v120H0z" fill="#1d1548"/><path d="M0 720q300-70 1000 0v80H0z" fill="#3c2c80"/>',
  fluss:'<path fill="#bfe8c4" d="M0 0h1000v800H0z"/><path d="M0 0h1000v130q-300 60-540 10T0 160z" fill="#6fbf7b"/><path d="M0 230q240 40 500 0t500 0v440q-260 40-500 0T0 670z" fill="#3fa3dc"/><g stroke="#8fd0f2" stroke-width="7" fill="none" stroke-linecap="round"><path d="M80 330q30-16 60 0t60 0M700 400q30-16 60 0t60 0M340 580q30-16 60 0t60 0"/></g>',
@@ -480,16 +602,19 @@ const GAMES={
  fluss:['Silbenfluss','Von Stein zu Stein',stonesI],
  angeln:['Angelsee','ie, ck, ß und mehr',fishy('ie','#ffb03a','#e88a10')],
  rakete:['Raketenstart','Wörter schreiben',rocket],
- familie:['Familienbaum','Wortfamilien pflücken',apple]};
+ familie:['Familienbaum','Wortfamilien pflücken',apple],
+ bahn:['Satzbahn','Kommas setzen',loco],
+ weg:['Zwillingsweg','das oder dass?',sign('das',1)]};
 const N=8;
 
 /* ---------- Wörter wählen ---------- */
 const DAY=[0,0,1,2,4,7];
+let wide=false;
 const stt=w=>prog.w[w]||{box:0,last:0,ok:0,bad:0};
 function choose(n,ok=()=>true,strict){
-  if(foc?.w&&!strict){const f=foc;foc=null;const has=x=>ok(x)&&f.w(x);let a=choose(n,has);if(a.length<n){const lv=prog.lvl;prog.lvl=3;a=[...a,...choose(n,x=>has(x)&&!a.some(y=>y.w===x.w)).slice(0,n-a.length)];prog.lvl=lv}if(a.length<5)a=[...a,...choose(n-a.length,x=>ok(x)&&!a.some(y=>y.w===x.w))];foc=f;return mix(a)}
+  if(foc?.w&&!strict){const f=foc;foc=null;const has=x=>ok(x)&&f.w(x);let a=choose(n,has);if(a.length<n){const lv=prog.lvl;prog.lvl=Math.max(3,lv);wide=true;a=[...a,...choose(n,x=>has(x)&&!a.some(y=>y.w===x.w)).slice(0,n-a.length)];prog.lvl=lv;wide=false}if(a.length<5)a=[...a,...choose(n-a.length,x=>ok(x)&&!a.some(y=>y.w===x.w))];foc=f;return mix(a)}
   const seen=new Set(own.map(x=>x.w)),o=own.filter(ok);
-  let p=POOL.filter(x=>x.l<=prog.lvl&&!seen.has(x.w)&&ok(x));
+  let p=POOL.filter(x=>x.l<=prog.lvl&&(wide||x.l>=prog.lvl-1||prog.lvl<3)&&!seen.has(x.w)&&ok(x));
   const sc=x=>{const s=stt(x.w),due=Date.now()-s.last>=DAY[Math.min(s.box,5)]*864e5;return(x.own?-4:prog.lvl-x.l)+(due?0:4)+(s.bad&&s.box<2?-2:0)+s.box*.5+Math.random()*4};
   const rank=a=>a.map(x=>[sc(x),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   return mix((prog.own==='only'?[...rank(o),...rank(p)]:rank([...o,...p])).slice(0,n));
@@ -508,7 +633,7 @@ function syl(x){
   return[0,...cut].map((c,i,a)=>w.slice(c,a[i+1])).filter(Boolean)
 }
 const colour=x=>syl(x).map((s,i)=>`<span class="s${i%2}">${esc(s)}</span>`).join('');
-const RULE={ie:'Ein langes i schreibt man meistens mit ie.',ck:'Nach einem kurzen Selbstlaut steht ck.',tz:'Nach einem kurzen Selbstlaut steht tz.','ß':'Nach einem langen Selbstlaut oder ei, au, eu steht ß.',ss:'Nach einem kurzen Selbstlaut steht ss.',dop:'Der Selbstlaut davor ist kurz, darum doppelt.',h:'Dieses h hört man nicht. Das ist ein Merkwort!','äu':'äu kommt meistens von au, wie bei Baum und Bäume.',eu:'Es gibt kein verwandtes Wort mit au, darum eu.','ä':'Such ein verwandtes Wort mit a. Gibt es keines, ist es ein Merkwort.',v:'Man hört f, schreibt aber v. Das ist ein Merkwort!',ende:'Mach das Wort länger, dann hörst du den Buchstaben am Ende.'};
+const RULE={ie:'Ein langes i schreibt man meistens mit ie.',ck:'Nach einem kurzen Selbstlaut steht ck.',tz:'Nach einem kurzen Selbstlaut steht tz.','ß':'Nach einem langen Selbstlaut oder ei, au, eu steht ß.',ss:'Nach einem kurzen Selbstlaut steht ss.',dop:'Der Selbstlaut davor ist kurz, darum doppelt.',h:'Dieses h hört man nicht. Das ist ein Merkwort!','äu':'äu kommt meistens von au, wie bei Baum und Bäume.',eu:'Es gibt kein verwandtes Wort mit au, darum eu.','ä':'Such ein verwandtes Wort mit a. Gibt es keines, ist es ein Merkwort.',v:'Man hört f, schreibt aber v. Das ist ein Merkwort!',ph:'In diesem Fremdwort schreibt man ph und spricht f.',th:'In diesem Fremdwort schreibt man th und spricht t.',y:'In diesem Fremdwort steht ein y.',tion:'Man hört zion, schreibt aber tion.',chs:'Man hört x, schreibt aber chs. Merkwort!',ai:'Nur wenige Wörter haben ai. Merkwort!',ee:'Ein doppeltes e. Merkwort!',ende:'Mach das Wort länger, dann hörst du den Buchstaben am Ende.'};
 function gaps(x){
   const l=x.w.toLowerCase(),out=[],add=(i,n,k,sk,o)=>{const c=isUp(x.w.slice(i,i+n));out.push({i,n,k,sk,o:o.map(s=>c?up(s):s)})};let m;
   const each=(re,f)=>{re.lastIndex=0;while(m=re.exec(l))f(m)};
@@ -516,18 +641,26 @@ function gaps(x){
   each(/ck/g,m=>add(m.index,2,'ck','ck',['ck','k','kk']));
   each(/tz/g,m=>add(m.index,2,'tz','ck',['tz','z','zz']));
   each(/ß/g,m=>add(m.index,1,'ß','ss',['ß','ss','s']));
-  each(/ss/g,m=>add(m.index,2,'ss','ss',['ss','ß','s']));
-  each(/ff|ll|mm|nn|pp|tt/g,m=>add(m.index,2,'dop','dop',[m[0],m[0][0]]));
+  each(/ss(?!etz)/g,m=>add(m.index,2,'ss','ss',['ss','ß','s']));
+  each(/ff|(?<!vie)ll|mm|nn|pp|(?<!^en)tt/g,m=>add(m.index,2,'dop','dop',[m[0],m[0][0]]));
   each(/[aeiouäöü]h(?=[lmnrst]|$)/g,m=>{const v=m[0][0];if(l.startsWith('sch',m.index+2))return;add(m.index,2,'h','h',v==='i'?['ih','i','ie']:v==='ä'?['äh','ä','eh']:v==='ü'||v==='ö'?[v+'h',v]:[v+'h',v,v+v])});
   each(/äu/g,m=>add(m.index,2,'äu','aeu',['äu','eu']));
   each(/eu/g,m=>add(m.index,2,'eu','aeu',['eu','äu','oi']));
   each(/ä(?![uh])/g,m=>add(m.index,1,'ä','aeu',['ä','e']));
   each(/^v/g,m=>add(0,1,'v','vf',['v','f','w']));
+  each(/ph/g,m=>add(m.index,2,'ph','fremd',['ph','f','v']));
+  each(/th/g,m=>add(m.index,2,'th','fremd',['th','t']));
+  each(/y/g,m=>add(m.index,1,'y','fremd',['y','ü','i']));
+  each(/tion$/g,m=>add(m.index,4,'tion','fremd',['tion','zion','tzion']));
+  each(/chs/g,m=>add(m.index,3,'chs','merk',['chs','x','ks']));
+  each(/ai/g,m=>add(m.index,2,'ai','merk',['ai','ei']));
+  each(/ee/g,m=>add(m.index,2,'ee','merk',['ee','eh','e']));
   if((x.t==='N'||x.t==='A')&&(m=/[^n]g$|[db]$/.exec(l))&&!/ig$/.test(l)){const c=l.slice(-1);add(l.length-1,1,'ende','ende',[c,{d:'t',g:'k',b:'p'}[c]])}
   return out
 }
 const SWAP=[['ie','i'],['ck','k'],['tz','z'],['ß','ss'],['ss','ß'],['äu','eu'],['eu','äu'],['mm','m'],['tt','t'],['nn','n'],['ah','a'],['eh','e'],['äh','ä'],['uh','u'],['ei','ie'],['sch','ch'],['b','d'],['d','b'],['ä','e'],['v','f'],['g','k'],['t','d'],['n','m'],['m','n'],['u','o'],['e','a'],['a','e'],['o','u']];
 function twist(s){const l=s.toLowerCase(),r=SWAP.find(([a])=>l.includes(a));if(!r)return s+'e';const i=l.indexOf(r[0]),t=l.slice(0,i)+r[1]+l.slice(i+r[0].length);return isUp(s)?up(t):t}
+const twists=s=>{const l=s.toLowerCase();return SWAP.filter(([a])=>l.includes(a)).map(([a,b])=>{const i=l.indexOf(a),t=l.slice(0,i)+b+l.slice(i+a.length);return isUp(s)?up(t):t}).filter(t=>t!==s)};
 const plain=t=>t.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,'');
 
 /* ---------- Ansichten ---------- */
@@ -617,19 +750,29 @@ function bindHear(a){$('task').querySelectorAll('[data-h]').forEach(b=>b.onclick
 const inS=x=>x.s?x.s.split(' ').findIndex(t=>plain(t)===x.w):-1;
 const BUILD={
  ballon(){
+  const bq=prog.lvl>3?mix(BQ.filter(b=>!foc?.q||b.k===foc.q)).slice(0,foc?.q?7:foc?.w?0:5).map(b=>({s:b.s,i:b.s.split(' ').findIndex(t=>plain(t)===b.w),why:'T',txt:b.h,sk:'gross',name:b.w})):[];
   const has=x=>inS(x)>=0&&!x.w.includes(' '),at=x=>has(x)&&inS(x)>0;let n,k;
   if(foc?.w){const f=choose(4,at),c=f.filter(x=>x.t==='N').length>=2;n=f.filter(x=>x.t==='N');k=f.filter(x=>x.t!=='N');const more=choose(3,x=>at(x)&&(x.t==='N')!==c&&!f.includes(x),1);c?k.push(...more):n.push(...more)}else{n=choose(3,x=>x.t==='N'&&at(x));k=choose(4,x=>x.t!=='N'&&at(x))}
   const b=choose(8,x=>x.s&&inS(x)!==0&&/^\p{Lu}/u.test(x.s)&&!n.includes(x)&&!k.includes(x),1);
   const mk=(x,i,why)=>({x:why==='S'?null:x,sk:'gross',i,why,s:x.s,name:plain(x.s.split(' ')[i])});
-  return mix([...n.map(x=>mk(x,inS(x),'N')),...k.map(x=>mk(x,inS(x),x.t)),...b.slice(0,1).map(x=>mk(x,0,'S'))]).slice(0,N).map(q=>({...q,item:q.x}))
+  return mix([...bq,...mix([...n.map(x=>mk(x,inS(x),'N')),...k.map(x=>mk(x,inS(x),x.t)),...b.slice(0,1).map(x=>mk(x,0,'S'))]).slice(0,N-bq.length)])
  },
  zauber(){
   const old=x=>prog.seen.lastIndexOf(x.id),nu=a=>mix(a).sort((a,b)=>old(a)-old(b)),fit=Z.filter(x=>x.l===prog.lvl),kind=foc?.z;
   let a=kind?nu(Z.filter(x=>x.k===kind&&x.l<=prog.lvl)).sort((a,b)=>(old(a)>=0)-(old(b)>=0)||b.l-a.l).slice(0,4):[];
   const mine=mix(own.filter(x=>x.s.split(' ').length>=4)).slice(0,prog.own==='only'?5:1).map(x=>({s:x.s}));
-  a=[...a,...mine,...nu(fit.filter(x=>!a.includes(x)&&x.k!=='n'))].slice(0,5);
+  a=[...a,...mine,...nu(fit.filter(x=>!a.includes(x)&&(x.k!=='n'||prog.lvl>3)))].slice(0,5);
   prog.seen=[...prog.seen,...a.filter(x=>x.id!==undefined).map(x=>x.id)].slice(-40);
   return mix(a).map(x=>({s:x.s,sk:'gross',name:x.s}))
+ },
+ bahn(){
+  const old=x=>prog.seenK.lastIndexOf(x.id),lo=Math.max(2,prog.lvl-1),hi=Math.max(2,prog.lvl),c=Z.filter(x=>'krnt'.includes(x.k)&&x.s.includes(',')&&x.l>=lo&&x.l<=hi);
+  const a=mix(c).sort((a,b)=>old(a)-old(b)).slice(0,5);prog.seenK=[...prog.seenK,...a.map(x=>x.id)].slice(-35);
+  return a.map(x=>({s:x.s,kind:x.k,sk:'komma',name:x.s}))
+ },
+ weg(){
+  const old=x=>prog.seenT.lastIndexOf(x.id),k=foc?.tw,a=mix(TW.filter(x=>!k||x.k===k)).sort((a,b)=>old(a)-old(b)).slice(0,N);
+  prog.seenT=[...prog.seenT,...a.map(x=>x.id)].slice(-30);return mix(a).map(x=>({tw:x,sk:'laut',name:x.s.replace('_',x.a)}))
  },
  fluss(){return choose(N,x=>syl(x).length>1&&syl(x).length<6).map(x=>({x,sk:'silben',name:x.w}))},
  angeln(){return choose(N,x=>gaps(x).some(g=>!foc?.k||foc.k.includes(g.k))).map(x=>{const hit=gaps(x).filter(g=>foc?.k?.includes(g.k)),g=(hit.length?hit:gaps(x)).sort((a,b)=>rate(a.sk)-rate(b.sk)+Math.random()*.6-.3)[0];return{x,g,sk:g.sk,name:x.w}})},
@@ -638,7 +781,7 @@ const BUILD={
 };
 const rate=k=>{const s=prog.sk[k];return s?s.ok/s.n:.5};
 const sent=(s,i,h)=>s.split(' ').map((t,j)=>{if(j!==i)return esc(t);const a=t.search(/\p{L}/u);return esc(t.slice(0,a))+h+esc(t.slice(a+1))}).join(' ');
-function why(c){const w=c.name;return c.why==='S'?'Am Satzanfang schreibt man immer groß.':c.why==='N'?(c.x.a?`<b>${c.x.a} ${esc(w)}</b>: Es passt ein Begleiter, also ist es ein Nomen und wird groß geschrieben.`:`<b>${esc(w)}</b> ist ein Nomen und wird groß geschrieben.`):c.why==='V'?`<b>${esc(w)}</b> kann man tun. Verben schreibt man klein.`:c.why==='A'?`<b>${esc(w)}</b> sagt, wie etwas ist. Solche Wörter schreibt man klein.`:`<b>${esc(w)}</b> ist kein Nomen und wird klein geschrieben.`}
+function why(c){const w=c.name;return c.txt?esc(c.txt):c.why==='S'?'Am Satzanfang schreibt man immer groß.':c.why==='N'?(c.x.a?`<b>${c.x.a} ${esc(w)}</b>: Es passt ein Begleiter, also ist es ein Nomen und wird groß geschrieben.`:`<b>${esc(w)}</b> ist ein Nomen und wird groß geschrieben.`):c.why==='V'?`<b>${esc(w)}</b> kann man tun. Verben schreibt man klein.`:c.why==='A'?`<b>${esc(w)}</b> sagt, wie etwas ist. Solche Wörter schreibt man klein.`:`<b>${esc(w)}</b> ist kein Nomen und wird klein geschrieben.`}
 const PLAY={
  ballon(c){
   const ch=c.name[0],a=[['Satz anhören',()=>say(c.s)]];
@@ -647,7 +790,7 @@ const PLAY={
   bubble('Tipp: Passt der, die oder das davor? Steht es am Satzanfang?');say(c.s);
   $('play').onclick=e=>{const b=e.target.closest('.ball');if(!b||G.lock||b.disabled)return;
    if(b.dataset.t===ch){$('gp').textContent=ch;$('gp').classList.add('k');b.style.cssText='animation:none;transition:transform 1.6s ease-in;transform:translateY(-420px)';right(why(c),2600)}
-   else{b.disabled=true;b.classList.add('no-go');wrong(c.why==='S'?'Schau, wo das Wort steht. Es ist das erste im Satz!':c.why==='N'?'Probier aus, ob der, die oder das davor passt.':'Ist das ein Ding oder Lebewesen? Oder sagt es, was man tut oder wie etwas ist?')}}
+   else{b.disabled=true;b.classList.add('no-go');wrong(c.txt?'Knifflig! Achte auf die Wörter davor und danach.':c.why==='S'?'Schau, wo das Wort steht. Es ist das erste im Satz!':c.why==='N'?'Probier aus, ob der, die oder das davor passt.':'Ist das ein Ding oder Lebewesen? Oder sagt es, was man tut oder wie etwas ist?')}}
  },
  zauber(c){
   const w=c.s.split(' '),capt=w.map(t=>isUp(plain(t))),on=w.map(()=>false),a=[['Satz anhören',()=>say(c.s)]];let bad=[];
@@ -665,11 +808,35 @@ const PLAY={
    wrong([mi?`${mi===1?'Ein Wort gehört':mi+' Wörter gehören'} noch groß.`:'',zu?`${zu===1?'Ein Wort ist':zu+' Wörter sind'} zu viel groß.`:''].join(' ')+(G.tries>1?' Schau auf die umrandeten Wörter.':''));
    if(G.tries>1){bad=f}draw()}
  },
+ bahn(c){
+  const w=c.s.split(' '),goal=w.map(t=>/,$/.test(t)),bare=w.map(t=>t.replace(/,$/,'')),on=w.map(()=>false),a=[['Satz anhören',()=>say(c.s)]];let bad=[];
+  $('task').innerHTML=`<div class="q">Die Kommas sind aus dem Zug gefallen!</div><div class="f" style="font-size:22px">Tippe auf jedes Wort, nach dem ein Komma steht.</div>${hearing(a)}`;bindHear(a);
+  const draw=()=>{$('play').innerHTML=w.map((_,i)=>`<button class="wag${on[i]?' up':''}${bad.includes(i)?' bad':''}" data-i="${i}" aria-pressed="${on[i]}">${esc(bare[i])}${on[i]?'<b>,</b>':''}</button>`).join('')+`<div class="tiles"><button class="go" id="fin">Abfahrt!</button></div><div class="loco" id="lo">${loco}</div>`};
+  draw();bubble('Such das Verb am Ende eines Nebensatzes. Beim Anhören hörst du oft eine kleine Pause.');
+  $('play').onclick=e=>{if(G.lock)return;const m=e.target.closest('.wag');
+   if(m){const i=+m.dataset.i;on[i]=!on[i];bad=bad.filter(b=>b!==i);tick();draw();return}
+   if(e.target.id!=='fin')return;
+   const f=w.map((_,i)=>i).filter(i=>on[i]!==goal[i]);
+   if(!f.length){const n=plain(w[goal.indexOf(true)+1]),st=plain(w[0]),cj=/^(weil|dass|wenn|als|obwohl|damit|nachdem|bevor|während|warum|bis|da|sobald|falls|denn|aber|sondern|desto|um)$/;$('fin').disabled=true;$('lo').style.transform='translateX(-1100px)';
+    right(c.kind==='r'?'Der Relativsatz wird mit Kommas abgetrennt.':cj.test(n)?`Vor <b>${esc(n)}</b> steht hier ein Komma.`:cj.test(low(st))?`<b>${esc(st)}</b> leitet den Nebensatz ein. Danach trennt ein Komma.`:'Das Komma trennt die Teile des Satzes.',2600);return}
+   const mi=f.filter(i=>goal[i]).length,zu=f.length-mi;
+   wrong([mi?`${mi===1?'Ein Komma fehlt':mi+' Kommas fehlen'} noch.`:'',zu?`${zu===1?'Ein Komma ist':zu+' Kommas sind'} zu viel.`:''].join(' ')+(G.tries>1?' Schau auf die umrandeten Wörter.':''));
+   if(G.tries>1)bad=f;draw()}
+ },
+ weg(c){
+  const t=c.tw,full=t.s.replace('_',t.a),a=[['Satz anhören',()=>say(full)]],[v,n]=t.s.split('_');
+  $('task').innerHTML=`<div class="q">Beide klingen gleich. Welcher Weg stimmt?</div><div class="word sen">${esc(v)}<span class="gap" id="gp">&nbsp;</span>${esc(n)}</div>${hearing(a)}`;bindHear(a);
+  $('play').innerHTML=mix([t.a,t.b]).map((x,i)=>`<button class="sign" data-t="${x}" aria-label="${x}">${sign(x,i)}</button>`).join('');
+  bubble('Lies den ganzen Satz. Was ist gemeint?');
+  $('play').onclick=e=>{const b=e.target.closest('.sign');if(!b||G.lock||b.disabled)return;
+   if(b.dataset.t===t.a){$('gp').textContent=t.a;$('gp').classList.add('k');b.classList.add('hit');right(esc(t.h),3200)}
+   else{b.disabled=true;b.classList.add('no-go');wrong(esc(t.h))}}
+ },
  fluss(c){
   const s=syl(c.x),n=s.length;let k=0;const a=[['Wort anhören',()=>say(c.x.w)],['Langsam',()=>say(c.x.w,1)],['Kurz zeigen',()=>peek(c.x)]];
   $('task').innerHTML=`<div class="q">Spring in der richtigen Reihenfolge über den Fluss.</div><div class="word" id="wd">&nbsp;</div>${hearing(a)}`;bindHear(a);
   const pos=i=>8+84*i/n,others=POOL.filter(x=>x.w!==c.x.w&&x.raw.includes('-')).flatMap(x=>syl(x).map((t,i)=>[t,i]));
-  const draw=()=>{const g=s[k],o=[k===0?(isUp(g)?low(g):up(g)):twist(g)];let t,z=0;do{t=pickOne(others.filter(q=>(q[1]===0)===(k===0)))[0];if(k===0)t=isUp(g)?up(t):low(t)}while((t===g||o.includes(t))&&++z<30);o.push(t);
+  const draw=()=>{const g=s[k],o=[k===0?(isUp(g)?low(g):up(g)):twist(g)];let t,z=0;do{t=pickOne(others.filter(q=>(q[1]===0)===(k===0)))[0];if(k===0)t=isUp(g)?up(t):low(t)}while((t===g||o.includes(t))&&++z<30);const h=prog.lvl>3&&k?twists(g).filter(q=>!o.includes(q)):[];o.push(h.length?pickOne(h):t);
    $('play').innerHTML=`<div class="river"><div class="fx" id="rf" style="left:${pos(k)}%">${fox()}</div>${Array.from({length:n+1},(_,i)=>`<span class="${i===0||i===n?'e':''}" style="left:${pos(i)}%">${i>0&&i<=k?esc(s[i-1]):''}</span>`).join('')}</div>`+mix([g,...o]).map(t=>`<button class="stone" data-t="${esc(t)}">${esc(t)}</button>`).join('');$('wd').textContent=s.slice(0,k).join('')||'\u00a0'};
   draw();bubble('Hör genau hin. Welche Silbe kommt zuerst?');say(c.x.w);
   $('play').onclick=e=>{const b=e.target.closest('.stone');if(!b||G.lock||G.hop||b.disabled)return;
@@ -698,7 +865,7 @@ const PLAY={
    t.onkeydown=e=>{if(e.key==='Enter')chk()};$('play').onclick=e=>{if(e.target.id==='fin')chk()};
   }else{
    const parts=x.w.match(/sch|ch|ck|tz|ie|ei|eu|äu|au|qu|ss|./gi),f=parts[0],extra=[isUp(f)?low(f):up(f)];
-   for(const p of mix(parts.slice(1))){if(extra.length>2)break;const t=twist(p);if(t!==p+'e'&&!parts.includes(t)&&!extra.includes(t))extra.push(t)}
+   for(const p of mix(parts.slice(1))){if(extra.length>(prog.lvl>3?4:2))break;const t=twist(p);if(t!==p+'e'&&!parts.includes(t)&&!extra.includes(t))extra.push(t)}
    let pool=mix([...parts,...extra]),put=[];
    const draw=()=>{$('play').innerHTML=`<div class="tiles slots">${put.map((t,i)=>`<button class="tile" data-o="${i}">${esc(t)}</button>`).join('')}</div><div class="tiles">${pool.map((t,i)=>`<button class="tile" data-p="${i}">${esc(t)}</button>`).join('')}</div>${go}`};draw();
    $('play').onclick=e=>{if(G.lock)return;const b=e.target.closest('button');if(!b)return;
@@ -744,7 +911,7 @@ $('save').onclick=()=>{kid=$('kid').value.trim();prog.lvl=+$('lvl').value;prog.m
   const no=own.filter(x=>x.s&&!x.w.includes(' ')&&inS(x)<0).map(x=>x.w);
   $('saved').textContent=`Gespeichert, ${own.length} eigene ${own.length===1?'Wort':'Wörter'}.`+(no.length?` Im Satz nicht genau so gefunden: ${no.join(', ')}.`:'')};
 $('reset').onclick=()=>$('sure').classList.remove('hid');$('no').onclick=()=>$('sure').classList.add('hid');
-$('yes').onclick=()=>{prog={stars:0,w:{},lvl:prog.lvl,mode:prog.mode,own:prog.own,mute:prog.mute,len:prog.len,gift:prog.gift};norm();keep();$('stars').textContent=0;$('sure').classList.add('hid');stats()};
+$('yes').onclick=()=>{prog={v:5,stars:0,w:{},lvl:prog.lvl,mode:prog.mode,own:prog.own,mute:prog.mute,len:prog.len,gift:prog.gift};norm();keep();$('stars').textContent=0;$('sure').classList.add('hid');stats()};
 drawMap();boot();
 }
 </script>
