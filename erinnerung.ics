@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Woerter-Werkstatt//DE
+BEGIN:VEVENT
+UID:tagesreise@woerter-werkstatt
+DTSTAMP:20261222T100000Z
+DTSTART:20261223T170000
+DURATION:PT10M
+RRULE:FREQ=DAILY
+SUMMARY:Tagesreise in der Wörter-Werkstatt
+DESCRIPTION:Der Fuchs wartet auf dich! https://wenzlhofer.github.io/W-rterwerkstatt/
+URL:https://wenzlhofer.github.io/W-rterwerkstatt/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Der Fuchs wartet auf dich!
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
